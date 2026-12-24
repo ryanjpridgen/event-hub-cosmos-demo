@@ -1,6 +1,6 @@
-# Run when commits are pushed to main
+# Deploy when commits are pushed or pull requests are merged into development.
 on:
-  pull_request:
+  push:
     branches: [development]
 
 # Set up permissions for deploying with secretless Azure federated credentials
@@ -13,7 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: Development
     env:
       AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
       AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
