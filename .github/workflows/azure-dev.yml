@@ -1,6 +1,6 @@
 # Deploy when commits are pushed or pull requests are merged into development.
 on:
-  push:
+  pull_request:
     branches: [development]
 
 # Set up permissions for deploying with secretless Azure federated credentials
